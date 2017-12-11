@@ -3,18 +3,17 @@ Nine tables
 
 1. manufacturers
 Use: this small table holds brand names for makers of projectors and smartboards, for example Epson, NEC, Smart, and so forth.
-
+```
 +-------+----------------------+------+-----+---------+----------------+
 | Field | Type                 | Null | Key | Default | Extra          |
 +-------+----------------------+------+-----+---------+----------------+
 | mf_id | smallint(4) unsigned | NO   | PRI | NULL    | auto_increment |
 | mf    | varchar(12)          | NO   |     | NULL    |                |
 +-------+----------------------+------+-----+---------+----------------+
-
-
+```
 2. models
 Use: for projector model numbers like VT470 or Unifi 75. Combines with a manufacturer ID from the manufacturers table to describe a particular make and model of projector.
-
+```
 +----------+----------------------+------+-----+---------+----------------+
 | Field    | Type                 | Null | Key | Default | Extra          |
 +----------+----------------------+------+-----+---------+----------------+
@@ -22,10 +21,10 @@ Use: for projector model numbers like VT470 or Unifi 75. Combines with a manufac
 | model    | varchar(12)          | NO   |     | NULL    |                |
 | mf_id    | smallint(4) unsigned | NO   |     | NULL    |                |
 +----------+----------------------+------+-----+---------+----------------+
-
+```
 3. lamps
 Use: can be used with the projector model ID from the models table to quickly find which lamp is needed for each model of projector. Also allows for storing information about available quantities in the stock_qty field, along with the building where they might be stored (school_id). No specific location in the building is used here since that area is typically well-known. 
-
+```
 +-----------+----------------------+------+-----+---------+----------------+
 | Field     | Type                 | Null | Key | Default | Extra          |
 +-----------+----------------------+------+-----+---------+----------------+
@@ -35,29 +34,30 @@ Use: can be used with the projector model ID from the models table to quickly fi
 | stock_qty | varchar(7)           | NO   |     | unknown |                |
 | school_id | smallint(4) unsigned | NO   |     | NULL    |                |
 +-----------+----------------------+------+-----+---------+----------------+
-
-
+```
 4. mounts
 Use: another tiny table that helps keep track of what type of mount is used to hold the classroom display device for projectors, whether it be a smartboard or an old-fashioned roll-down screen. Examples: movable, roll-up, wall-mount.
-
+```
 +----------+----------------------+------+-----+---------+----------------+
 | Field    | Type                 | Null | Key | Default | Extra          |
 +----------+----------------------+------+-----+---------+----------------+
 | mount_id | smallint(4) unsigned | NO   | PRI | NULL    | auto_increment |
 | mount    | varchar(12)          | NO   |     | NULL    |                |
 +----------+----------------------+------+-----+---------+----------------+
-
+```
 5. screens
 Use: small table for various types of screens found in classrooms. Examples: plain (old-fashioned pull-down), Smart 680, Intelliboard, Smart Unifi 75.
+```
 +-----------+----------------------+------+-----+---------+----------------+
 | Field     | Type                 | Null | Key | Default | Extra          |
 +-----------+----------------------+------+-----+---------+----------------+
 | screen_id | smallint(4) unsigned | NO   | PRI | NULL    | auto_increment |
 | screen    | varchar(20)          | NO   |     | NULL    |                |
 +-----------+----------------------+------+-----+---------+----------------+
-
+```
 6. projectors
-Use: takes projector model_id from the models table and combines it with the ID numbers from the rooms and schools table to define a unique location for a particular projector model. Example: projector model ID 28 (NEC M3311X) in room_id 
+Use: takes projector model_id from the models table and combines it with the ID numbers from the rooms and schools table to define a unique location for a particular projector model. Example: projector model ID 28 (NEC M3311X) in room_id 85, third floor Math office, in school_id 11, South H.S. 
+```
 +--------------+----------------------+------+-----+---------+----------------+
 | Field        | Type                 | Null | Key | Default | Extra          |
 +--------------+----------------------+------+-----+---------+----------------+
@@ -66,12 +66,41 @@ Use: takes projector model_id from the models table and combines it with the ID 
 | school_id    | smallint(4) unsigned | NO   |     | NULL    |                |
 | room_id      | smallint(4) unsigned | NO   |     | NULL    |                |
 +--------------+----------------------+------+-----+---------+----------------+
-
+```
 7. smartboards
-
+Use: classrooms almost all contain smartboards. This table keeps track of what model board is in what room in which building, drawing on numerical values in other tables except for serial_no, which is only found in this table because it is only here, by pinpointing the three values mentioned, that a unique entity that can be associated with a serial number is defined.
+```
++-----------+----------------------+------+-----+---------+----------------+
+| Field     | Type                 | Null | Key | Default | Extra          |
++-----------+----------------------+------+-----+---------+----------------+
+| board_id  | smallint(4) unsigned | NO   | PRI | NULL    | auto_increment |
+| screen_id | smallint(4) unsigned | NO   |     | NULL    |                |
+| school_id | smallint(4) unsigned | NO   |     | NULL    |                |
+| room_id   | smallint(4) unsigned | NO   |     | NULL    |                |
+| serial_no | varchar(16)          | NO   |     | unknown |                |
+| mount_id  | smallint(4) unsigned | NO   |     | NULL    |                |
++-----------+----------------------+------+-----+---------+----------------+
+```
 8. rooms
-
+Use: needs work. Should not need school ID here. Plus, the exceptional need for a three-story school ID 11 needs correcting.
+```
++-----------+----------------------+------+-----+---------+----------------+
+| Field     | Type                 | Null | Key | Default | Extra          |
++-----------+----------------------+------+-----+---------+----------------+
+| room_id   | smallint(4) unsigned | NO   | PRI | NULL    | auto_increment |
+| room      | varchar(20)          | NO   |     | NULL    |                |
+| school_id | smallint(4) unsigned | NO   |     | NULL    |                |
++-----------+----------------------+------+-----+---------+----------------+
+```
 9. schools
-
+Use: simple table that contains building names.
+```
++-----------+----------------------+------+-----+---------+----------------+
+| Field     | Type                 | Null | Key | Default | Extra          |
++-----------+----------------------+------+-----+---------+----------------+
+| school_id | smallint(4) unsigned | NO   | PRI | NULL    | auto_increment |
+| school    | varchar(20)          | NO   |     | NULL    |                |
++-----------+----------------------+------+-----+---------+----------------+
+```
 
 
