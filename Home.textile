@@ -1,0 +1,104 @@
+Welcome to the inventory wiki! This system depends on the following technologies: Linux (any distribution should work), Apache Web server, MySQL, and PHP.
+
+The pages included here were developed to help manage inventory in a school district with many different types of devices in many different buildings (and locations within those buildings). The idea is to keep track of what is where with relevant details about each and every item: model, serial number (or service tag for Dell stuff), locations, and so forth.
+
+The system depends on a MySQL backend containing three databases, one for computer-related information, one for projectors and smart boards, and one for printers. The queries to these databases therefore only will work if their structure replicates the original design, so I am including their table structures which can be populated with values relevant to any similar environment.
+
+Please keep in mind that this project was undertaken as a learning exercise, so while it works and has proven quite helpful, it contains all the hallmarks of this evolution. For example, it started out aiming to manage one type of item (computers) in one building. Later this expanded to include another type of item (printers), and even later to include projectors and smart boards. Plus more buildings were added, each with many different rooms and different room-naming conventions. So the design of the computers pages are completely different from the projectors and printers pages. This is also reflected in the design of the related databases. In fact, it became clear a little too late that instead of three databases, there should only have been one, with one table for room names, one for school names, and so forth. That way room identifiers could have been created by combining the ID for a room name with the ID for a school building, eliminating the need to define the same location information in three different databases. This solution was devised for the printers database, but the other two databases continued to use a mix of room names and building identifiers. 
+
+Anyway, if you can live with that, the tables can be populated and the system used as follows;
+
+Create three databases in MySQL.
+
+1. COMPUTERS (if you don't like all caps and use "computers"
+make sure to change the same database name in mysql_connect_computers.php,
+as explained below)
+2. projectors
+3. district_printers
+
+SETUP CONNECTION SCRIPTS
+
+The Web site needs to communicate with the databases you have set up in MySQL.
+To do that, it references three login scripts:
+
+mysql_connect_computers.php
+mysql_connect_district_printers.php
+mysql_connect_projectors.php
+
+These little scripts should be copied into the directory /var
+This directory contains the /www directory which, in turn, contains all the Web
+pages. These pages expect to find these scripts in this location, immediately above
+them in the directory structure.
+
+SETUP WEB PAGES
+
+Finally, open www and copy the file index.html into /var/www
+Then copy the following folders into the same /www directory:
+
+layout.css
+includes
+computers
+district_printers
+projectors
+
+PERMISSIONS
+
+For everything to work, the files in /var/www need to have the correct permissions.
+Make the folders containing Web content owned by www-data, recursively,
+i.e. so all the subfolders and files have this ownership. Don't forget
+the includes folder, otherwise the headers won't show up. Also, the
+layout.css folder.
+
+For example, as root, in /var/www, do this:
+
+chown -R www-data projectors
+
+That will change permissions on the folder and all its contents.
+
+Also, as a private system not intended for others to use, the
+MySQL's root account is used for simplicity. It really should not be
+used this way, so if you undertake to set up a database manager account
+that is different, you will need to change the credentials used in the
+three "connect" scripts located in the /var directory. Pretty simple.
+
+NOTES
+The Web site is meant to facilitate updates and changes. To monitor these
+actions, every change submitted will trigger an email to a mailbox on
+the localhost. You will need to change this email address to your own
+user name. Your mailbox is in /var/spool/mail and it should have your
+user name on it.  Substitute this name for "mailbox" wherever "mailbox"
+appears in the edit files. These files include the following:
+
+
+You can set up a mail reader in Evolution easily enough, or any other
+mail reader. Just point it to your account @localhost.
+
+Also, PHP needs to have mysql integration. Take a look at your
+version to figure out how to do this. It's a setting in the PHP
+configuration file: extension=mysql.so
+
+The configuration file is accessed via a link in /etc/php5/apache2/conf.d (at least
+for php5, not sure about other versions).
+
+Then apache Web server needs a tweak or two. The /etc/apache2/sites-enabled 
+directory contains a default configuration file. You may need to take
+a quick look at it. Make sure the document root is the default value:
+/var/www
+
+Regarding the data, it is old and out of date. Any changes made since 
+2016 will not be included and a lot of leased computers were pulled out
+of buildings and replaced with new ones. Additionally, data is only
+included for buildings I had responsibility for. So for example, there
+won't be any information for Woodglen. I rarely went there. The buildings
+I kept track of were Chestnut Grove, Bardonia, Strawtown, Laurel Plains,
+West Nyack, New City. But it is pretty easy to update this stuff. 
+
+The edit menus allow for deleting and adding. Also, new devices can be
+bulk loaded from CSV files using the mysql "load data infile" command,
+but the data needs to be prepared so it matches what the tables expect which 
+is usually numeric values that stand for elements like model ID number and
+so forth.
+
+
+
+
