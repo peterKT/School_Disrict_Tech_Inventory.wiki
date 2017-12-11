@@ -60,11 +60,8 @@ Use: room is a room number or text descriptor, for example Gym Office, 132, or C
 Use: school is text: the name of the school or building.
 
 6. teachers
-+------------+----------------------+------+-----+---------+----------------+
-| Field      | Type                 | Null | Key | Default | Extra          |
-+------------+----------------------+------+-----+---------+----------------+
-| teacher_id | smallint(4) unsigned | NO   | PRI | NULL    | auto_increment |
-| last_name  | varchar(20)          | YES  |     | NULL    |                |
-| first_name | varchar(20)          | YES  |     | NULL    |                |
-+------------+----------------------+------+-----+---------+----------------+
+Field           Type                    Null    Key     Default Extra
+teacher_id      smallint(4) unsigned    NO      PRI     NULL    auto_increment
+last_name       varchar(20)             YES             NULL
+first_name      varchar(20)             YES             NULL
 Use: there may be times when you need to keep track of equipment assigned to people. This table would need those names. It will only be queried if you need to assign a device to a person or see who has been assigned a device. To assign a device, you need to make sure you have created a record for the person here first.
