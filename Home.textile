@@ -30,9 +30,7 @@ mysql_connect_district_printers.php
 mysql_connect_projectors.php
 
 These little scripts should be copied into the directory /var
-This directory contains the /www directory which, in turn, contains all the Web
-pages. These pages expect to find these scripts in this location, immediately above
-them in the directory structure.
+This directory contains the /www directory which, in turn, contains all the Web pages. These pages expect to find these scripts in this location, immediately above them in the directory structure.
 
 The login account used in these scripts is user name = root and password = admin
 These values need to be changed to whatever credentials you are using to create and manage the three databases.
@@ -50,41 +48,29 @@ projectors
 
 PERMISSIONS
 
-For everything to work, the files in /var/www need to have the correct permissions.
-Make the folders containing Web content owned by www-data, recursively,
-i.e. so all the subfolders and files have this ownership. Don't forget
-the includes folder, otherwise the headers won't show up. Also, the
-layout.css folder.
+For everything to work, the files in /var/www need to have the correct permissions. Make the folders containing Web content owned by www-data, recursively, i.e. so all the subfolders and files have this ownership. Don't forget
+the includes folder, otherwise the headers won't show up. Also, the layout.css folder.
 
-For example, as root, in /var/www, do this:
-
-chown -R www-data projectors
+For example, as root, in /var/www, do this: chown -R www-data projectors
 
 That will change permissions on the folder and all its contents.
 
 NOTES
-The Web site is meant to facilitate updates and changes. To monitor these
-actions, every change submitted will trigger an email to a mailbox on
-the localhost. You will need to change this email address to your own
-user name. Your mailbox is in /var/spool/mail and it should have your
-user name on it.  Substitute this name for "mailbox" wherever "mailbox"
+The Web site is meant to facilitate updates and changes. To monitor these actions, every change submitted will trigger an email to a mailbox on the localhost. You will need to change this email address to your own user name. Your mailbox is in /var/spool/mail and it should have your user name on it.  Substitute this name for "mailbox" wherever "mailbox"
 appears in the edit files. These files include the following:
 
 
-You can set up a mail reader in Evolution easily enough, or any other
-mail reader. Just point it to your account @localhost.
+You can set up a mail reader in Evolution easily enough, or any other mail reader. Just point it to your account @localhost.
 
-Also, PHP needs to have mysql integration. Take a look at your
-version to figure out how to do this. It's a setting in the PHP
-configuration file: extension=mysql.so
+Also, PHP needs to have mysql integration. Take a look at your version to figure out how to do this. It's a setting in the PHP configuration file: extension=mysql.so
 
-The configuration file is accessed via a link in /etc/php5/apache2/conf.d (at least
-for php5, not sure about other versions).
+The configuration file is accessed via a link in /etc/php5/apache2/conf.d (at least for php5, not sure about other versions).
 
-Then apache Web server needs a tweak or two. The /etc/apache2/sites-enabled 
-directory contains a default configuration file. You may need to take
-a quick look at it. Make sure the document root is the default value:
+Then apache Web server needs a tweak or two. The /etc/apache2/sites-enabled  directory contains a default configuration file. You may need to take a quick look at it. Make sure the document root is the default value:
 /var/www
+
+TESTING
+When everything is setup, you should be able to test all parts of the Web site simply by pointing your browser at "localhost". Try editing, adding and deleting as well as displaying. 
 
 
 
