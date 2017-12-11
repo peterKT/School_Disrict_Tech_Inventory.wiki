@@ -1,0 +1,77 @@
+projectors
+Nine tables
+
+1. manufacturers
+Use: this small table holds brand names for makers of projectors and smartboards, for example Epson, NEC, Smart, and so forth.
+
++-------+----------------------+------+-----+---------+----------------+
+| Field | Type                 | Null | Key | Default | Extra          |
++-------+----------------------+------+-----+---------+----------------+
+| mf_id | smallint(4) unsigned | NO   | PRI | NULL    | auto_increment |
+| mf    | varchar(12)          | NO   |     | NULL    |                |
++-------+----------------------+------+-----+---------+----------------+
+
+
+2. models
+Use: for projector model numbers like VT470 or Unifi 75. Combines with a manufacturer ID from the manufacturers table to describe a particular make and model of projector.
+
++----------+----------------------+------+-----+---------+----------------+
+| Field    | Type                 | Null | Key | Default | Extra          |
++----------+----------------------+------+-----+---------+----------------+
+| model_id | smallint(4) unsigned | NO   | PRI | NULL    | auto_increment |
+| model    | varchar(12)          | NO   |     | NULL    |                |
+| mf_id    | smallint(4) unsigned | NO   |     | NULL    |                |
++----------+----------------------+------+-----+---------+----------------+
+
+3. lamps
+Use: can be used with the projector model ID from the models table to quickly find which lamp is needed for each model of projector. Also allows for storing information about available quantities in the stock_qty field, along with the building where they might be stored (school_id). No specific location in the building is used here since that area is typically well-known. 
+
++-----------+----------------------+------+-----+---------+----------------+
+| Field     | Type                 | Null | Key | Default | Extra          |
++-----------+----------------------+------+-----+---------+----------------+
+| lamp_id   | smallint(4) unsigned | NO   | PRI | NULL    | auto_increment |
+| lamp_no   | varchar(12)          | NO   |     | NULL    |                |
+| model_id  | smallint(4) unsigned | NO   |     | NULL    |                |
+| stock_qty | varchar(7)           | NO   |     | unknown |                |
+| school_id | smallint(4) unsigned | NO   |     | NULL    |                |
++-----------+----------------------+------+-----+---------+----------------+
+
+
+4. mounts
+Use: another tiny table that helps keep track of what type of mount is used to hold the classroom display device for projectors, whether it be a smartboard or an old-fashioned roll-down screen. Examples: movable, roll-up, wall-mount.
+
++----------+----------------------+------+-----+---------+----------------+
+| Field    | Type                 | Null | Key | Default | Extra          |
++----------+----------------------+------+-----+---------+----------------+
+| mount_id | smallint(4) unsigned | NO   | PRI | NULL    | auto_increment |
+| mount    | varchar(12)          | NO   |     | NULL    |                |
++----------+----------------------+------+-----+---------+----------------+
+
+5. screens
+Use: small table for various types of screens found in classrooms. Examples: plain (old-fashioned pull-down), Smart 680, Intelliboard, Smart Unifi 75.
++-----------+----------------------+------+-----+---------+----------------+
+| Field     | Type                 | Null | Key | Default | Extra          |
++-----------+----------------------+------+-----+---------+----------------+
+| screen_id | smallint(4) unsigned | NO   | PRI | NULL    | auto_increment |
+| screen    | varchar(20)          | NO   |     | NULL    |                |
++-----------+----------------------+------+-----+---------+----------------+
+
+6. projectors
+Use: takes projector model_id from the models table and combines it with the ID numbers from the rooms and schools table to define a unique location for a particular projector model. Example: projector model ID 28 (NEC M3311X) in room_id 
++--------------+----------------------+------+-----+---------+----------------+
+| Field        | Type                 | Null | Key | Default | Extra          |
++--------------+----------------------+------+-----+---------+----------------+
+| projector_id | smallint(4) unsigned | NO   | PRI | NULL    | auto_increment |
+| model_id     | smallint(4) unsigned | NO   |     | NULL    |                |
+| school_id    | smallint(4) unsigned | NO   |     | NULL    |                |
+| room_id      | smallint(4) unsigned | NO   |     | NULL    |                |
++--------------+----------------------+------+-----+---------+----------------+
+
+7. smartboards
+
+8. rooms
+
+9. schools
+
+
+
