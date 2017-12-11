@@ -18,6 +18,8 @@ as explained below)
 2. projectors
 3. district_printers
 
+The tables for each database are described in the accompanying "Database Setup." The directions for populating the tables with your own unique information are in "Populating Data."
+
 SETUP CONNECTION SCRIPTS
 
 The Web site needs to communicate with the databases you have set up in MySQL.
