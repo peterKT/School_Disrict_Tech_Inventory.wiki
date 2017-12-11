@@ -30,9 +30,12 @@ This directory contains the /www directory which, in turn, contains all the Web
 pages. These pages expect to find these scripts in this location, immediately above
 them in the directory structure.
 
+The login account used in these scripts is user name = root and password = admin
+These values need to be changed to whatever credentials you are using to create and manage the three databases.
+
 SETUP WEB PAGES
 
-Finally, open www and copy the file index.html into /var/www
+Open www and copy the file index.html into /var/www
 Then copy the following folders into the same /www directory:
 
 layout.css
@@ -54,12 +57,6 @@ For example, as root, in /var/www, do this:
 chown -R www-data projectors
 
 That will change permissions on the folder and all its contents.
-
-Also, as a private system not intended for others to use, the
-MySQL's root account is used for simplicity. It really should not be
-used this way, so if you undertake to set up a database manager account
-that is different, you will need to change the credentials used in the
-three "connect" scripts located in the /var directory. Pretty simple.
 
 NOTES
 The Web site is meant to facilitate updates and changes. To monitor these
@@ -85,19 +82,6 @@ directory contains a default configuration file. You may need to take
 a quick look at it. Make sure the document root is the default value:
 /var/www
 
-Regarding the data, it is old and out of date. Any changes made since 
-2016 will not be included and a lot of leased computers were pulled out
-of buildings and replaced with new ones. Additionally, data is only
-included for buildings I had responsibility for. So for example, there
-won't be any information for Woodglen. I rarely went there. The buildings
-I kept track of were Chestnut Grove, Bardonia, Strawtown, Laurel Plains,
-West Nyack, New City. But it is pretty easy to update this stuff. 
-
-The edit menus allow for deleting and adding. Also, new devices can be
-bulk loaded from CSV files using the mysql "load data infile" command,
-but the data needs to be prepared so it matches what the tables expect which 
-is usually numeric values that stand for elements like model ID number and
-so forth.
 
 
 
