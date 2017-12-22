@@ -1,5 +1,9 @@
 Welcome to the inventory wiki! This system depends on the following technologies: Linux (any distribution should work), Apache Web server, MySQL, and PHP.
 
+THIS VERSION OF THE WIKI TO BE UPDATED. Right now it describes a three-database setup that is being deprecated in favor of a single database containing all the tables, which will also be different from those described here.
+
+=================== DEPRECATED INFO ===========================================================================
+
 The pages included here were developed to help manage inventory in a school district with many different types of devices in many different buildings (and locations within those buildings). The idea is to keep track of what is where with relevant details about each and every item: model, serial number (or service tag for Dell stuff), locations, and so forth.
 
 The system depends on a MySQL backend containing three databases, one for computer-related information, one for projectors and smart boards, and one for printers. The queries to these databases therefore only will work if their structure replicates the original design, so I am including their table structures which can be populated with values relevant to any similar environment.
