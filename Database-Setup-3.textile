@@ -36,7 +36,7 @@ Use: can be used with the projector model ID from the models table to quickly fi
 +-----------+----------------------+------+-----+---------+----------------+
 ```
 4. mounts
-Use: another tiny table that helps keep track of what type of mount is used to hold the classroom display device for projectors, whether it be a smartboard or an old-fashioned roll-down screen. Examples: movable, roll-up, wall-mount.
+Use: another tiny table that helps keep track of what type of mount is used to hold the classroom display, whether it be a smartboard or an old-fashioned roll-down screen. Examples: movable, roll-up, wall-mount.
 ```
 +----------+----------------------+------+-----+---------+----------------+
 | Field    | Type                 | Null | Key | Default | Extra          |
