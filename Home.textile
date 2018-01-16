@@ -55,6 +55,8 @@ Then apache Web server needs a tweak or two. The /etc/apache2/sites-enabled  dir
 TESTING
 When everything is setup, you should be able to test all parts of the Web site simply by pointing your browser at "localhost". Try editing, adding and deleting as well as displaying. 
 
+ACKNOWLEDGEMENT
+Thanks to Larry Ullman whose helpful guidebook "PHP and MySQL for Dynamic Web Sites" formed the better part of my introduction to the approaches used here.
 
 
 
