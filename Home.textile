@@ -5,24 +5,24 @@ The pages included here were developed to help manage inventory in a school dist
 The system depends on a MySQL backend containing 21 tables described in the following pages. I hope to add a Perl script that will automatically generate the tables, but haven't done so yet. Once the tables are created, they need to be populated with data. I will be describing how to do that in a later document, but it should be possible to make use of whatever stored information already exists. Once populated, everything becomes a lot easier. As a school-district IT support person, I have used this resource for years and found it makes the difficult, thankless (until the boss needs EVERYTHING right now!) task of inventory management much easier.
 
 The Web site needs to communicate with the databases you have set up in MySQL.
-To do that, it references three login scripts:
+To do that, it references this script:
 
 mysql_connect_inventory.php
 
-These little scripts should be copied into the directory /var
-This directory contains the /www directory which, in turn, contains all the Web pages. These pages expect to find these scripts in this location, immediately above them in the directory structure.
+This little file should be copied into the directory /var
+This directory contains the /www directory which, in turn, contains all the Web pages. These pages expect to find the connection script in this location, immediately above them in the directory structure.
 
-The login account used in these scripts is user name = root and password = admin
+The login account used is user name = root and password = admin
 These values need to be changed to whatever credentials you are using to create and manage the database.
 
 SETUP WEB PAGES
 
-Open www and copy the file index.html into /var/www
+Open /var/www and copy the file index.html into /var/www
 Then copy the following folders into the same /www directory:
 
 layout.css
 includes
-computers
+district (contains subfolder computers)
 district_printers
 projectors
 
