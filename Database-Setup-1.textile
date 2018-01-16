@@ -1,4 +1,4 @@
-The Web pages work with a MySQL database named inventory. These are the 16 tables that need to be created therein. Access to the database is provided by credentials stored in 'mysql_connect_inventory.php', a file referenced each time database access is required (lots of times). That file will be stored in the /var directory. 
+The Web pages work with a MySQL database named __inventory__. These are the 16 tables that need to be created therein. Access to the database is provided by credentials stored in mysql_connect_inventory.php, a file referenced each time database access is required (lots of times). That file will be stored in the /var directory. 
 
 Directions for populating the tables from whatever system is currently being used--typically a bunch of spreadsheets--will be provided separately.
 
@@ -25,7 +25,7 @@ Use: contains computer types as text: Desktop, Laptop, Chromebook, etc.
 +---------------+---------------------+------+-----+---------+----------------+
 ```
 3. computers
-Use: Every computer-type device has a record in this table. model_id comes from the computer_models table. location_id comes from the locations table. computer_name is the computer name (BD_ROOM5_02, WN_E5420_15). Devices with no names are "unknown" or "none". asset_tag is only useful if your system requires them. service_tag is any known serial number but is not mandatory. teacher_id is helpful if you need to keep track of mobile devices assigned to people. If so, they can be assigned a teacher_id from the teaches table. Otherwise the device will be assigned teacher_id 143 so they can be separated when sorting. The timestamp is added in case the user wants to track updates, although all changes to the database are also tracked individually via email notifications.
+Use: Every computer-type device has a record in this table. model_id comes from the computer_models table. location_id comes from the locations table. computer_name is the computer name (BD_ROOM5_02, WN_E5420_15). Devices with no names are __unknown__ or __none__. asset_tag is only useful if your system requires them. service_tag is any known serial number but is not mandatory. teacher_id is helpful if you need to keep track of mobile devices assigned to people. If so, they can be assigned a teacher_id from the teaches table. Otherwise the device will be assigned teacher_id 143 so they can be separated when sorting. The timestamp is added in case the user wants to track updates, although all changes to the database are also tracked individually via email notifications.
 ```
 +---------------+----------------------+------+-----+-------------------+-----------------------------+
 | Field         | Type                 | Null | Key | Default           | Extra                       |
@@ -96,7 +96,7 @@ Use: contains brand names like HP, Dell, etc.
 
 ```
 9. projector_models
-Use: similar to computer_models. Simply stores projector model information like M311X. Combines with brand names from manufacturers table to make something more recognizable, i.e. "NEC M311X".
+Use: similar to computer_models. Simply stores projector model information like M311X. Combines with brand names from manufacturers table to make something more recognizable, i.e. NEC M311X.
 ```
 +----------+----------------------+------+-----+---------+----------------+
 | Field    | Type                 | Null | Key | Default | Extra          |
@@ -159,7 +159,7 @@ Use: Ubiquitous in 2017/2018, this popular item could easily disappear from the 
 
 ```
 14. screens
-Use: field "screen" contains make and model of smartboards or other types of classroom display systems: "Smart Unifi75", "Smart 680", etc. Referenced by smartboards table using screen_id.
+Use: field "screen" contains make and model of smartboards or other types of classroom display systems: Smart Unifi75, Smart 680, etc. Referenced by smartboards table using screen_id.
 ```
 +-----------+----------------------+------+-----+---------+----------------+
 | Field     | Type                 | Null | Key | Default | Extra          |
