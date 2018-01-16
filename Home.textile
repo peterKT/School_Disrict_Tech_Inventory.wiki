@@ -26,6 +26,8 @@ district (contains subfolder computers)
 district_printers
 projectors
 
+Note: Just to be clear, the computer-related pages go in a folder named computers which is located inside another folder named district, which is othewise empty. Sorry for the unnecessary nesting but that's the way the page evolved. It needed to be kept separate from a now-deprecated set of pages, hence the subfolder.
+
 PERMISSIONS
 
 For everything to work, the files in /var/www need to have the correct permissions. Make the folders containing Web content owned by www-data, recursively, i.e. so all the subfolders and files have this ownership. Don't forget
