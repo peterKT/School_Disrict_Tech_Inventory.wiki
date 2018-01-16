@@ -1,3 +1,5 @@
+These tables are specifically for printer information.
+
 district_printers
 Ten tables
 
@@ -33,39 +35,8 @@ Use: takes printer_model_id, defined in district_printer_models, along with a lo
 | location_id      | smallint(4) unsigned | NO   |     | NULL                |                             |
 | date_changed     | timestamp            | NO   |     | 0000-00-00 00:00:00 | on update CURRENT_TIMESTAMP |
 +------------------+----------------------+------+-----+---------------------+-----------------------------+
-```
-4. room_names
-Use: stores room descriptors -- words or room numbers, or combinations of both. Many buildings have rooms with the same names as might be found in other buildings, so the rooms will be defined via a combination of room_name_id and school_id.
-```
-+--------------+----------------------+------+-----+---------+----------------+
-| Field        | Type                 | Null | Key | Default | Extra          |
-+--------------+----------------------+------+-----+---------+----------------+
-| room_name_id | smallint(4) unsigned | NO   | PRI | NULL    | auto_increment |
-| room_name    | varchar(20)          | NO   |     | NULL    |                |
-+--------------+----------------------+------+-----+---------+----------------+
-```
-5. schools
-Use: the school field holds the names of buildings, i.e. Public School No. 100.
-```
-+-----------+----------------------+------+-----+---------+----------------+
-| Field     | Type                 | Null | Key | Default | Extra          |
-+-----------+----------------------+------+-----+---------+----------------+
-| school_id | smallint(4) unsigned | NO   | PRI | NULL    | auto_increment |
-| school    | varchar(20)          | NO   |     | NULL    |                |
-+-----------+----------------------+------+-----+---------+----------------+
-```
-6. locations
-Use: specifies all possible locations where printers could be placed by combining a room name ID, taken from the room_names table, with a building ID, taken from the schools table, thus defining one exact room in one exact building.
-```
-+--------------+----------------------+------+-----+---------+----------------+
-| Field        | Type                 | Null | Key | Default | Extra          |
-+--------------+----------------------+------+-----+---------+----------------+
-| location_id  | smallint(4) unsigned | NO   | PRI | NULL    | auto_increment |
-| room_name_id | smallint(4) unsigned | NO   |     | NULL    |                |
-| school_id    | smallint(4) unsigned | NO   |     | NULL    |                |
-+--------------+----------------------+------+-----+---------+----------------+
-```
-7. printer_toner_matrix
+
+4. printer_toner_matrix
 Use: for managing printer cartridge information. printer_model_id defines a printer by brand, type, and model number. It is then associated with its toner cartridge(s) using toner_id from the toner table.
 ```
 +------------------+----------------------+------+-----+---------+----------------+
@@ -76,7 +47,7 @@ Use: for managing printer cartridge information. printer_model_id defines a prin
 | toner_id         | smallint(4) unsigned | NO   |     | NULL    |                |
 +------------------+----------------------+------+-----+---------+----------------+
 ```
-8. toner
+5. toner
 Use: toner cartridges are identified by a number (usually including also some letters), along with a color which is referenced by its ID in the toner_color table. Frequent use of a short-hand descriptor is allowed for in the toner_alias field, but it can be left empty.
 ```
 +----------------+----------------------+------+-----+---------+----------------+
@@ -88,7 +59,7 @@ Use: toner cartridges are identified by a number (usually including also some le
 | toner_alias    | varchar(8)           | NO   |     | None    |                |
 +----------------+----------------------+------+-----+---------+----------------+
 ```
-9. toner_color
+6. toner_color
 Use: tiny table to allow for five colors: black, cyan, magenta, yellow, and "multi" (for combo packs).
 ```
 +----------------+----------------------+------+-----+---------+----------------+
@@ -98,7 +69,7 @@ Use: tiny table to allow for five colors: black, cyan, magenta, yellow, and "mul
 | toner_color    | varchar(7)           | NO   |     | NULL    |                |
 +----------------+----------------------+------+-----+---------+----------------+
 ```
-10. toner_inventory
+17. toner_inventory
 Use: keeps track of where toner cartridges are stored.
 ```
 +--------------+----------------------+------+-----+---------------------+-----------------------------+
