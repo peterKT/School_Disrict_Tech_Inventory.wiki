@@ -1,43 +1,19 @@
 Welcome to the inventory wiki! This system depends on the following technologies: Linux (any distribution should work), Apache Web server, MySQL, and PHP.
 
-THIS VERSION OF THE WIKI TO BE UPDATED. Right now it describes a three-database setup that is being deprecated in favor of a single database containing all the tables, which will also be different from those described here.
+The pages included here were developed to help manage inventory in a school district with many different types of devices in many different buildings (and rooms within those buildings). The idea is to keep track of what is where with relevant details about each and every item: model, serial number (or service tag for Dell stuff), locations, and so forth.
 
-=================== DEPRECATED INFO ===========================================================================
-
-The pages included here were developed to help manage inventory in a school district with many different types of devices in many different buildings (and locations within those buildings). The idea is to keep track of what is where with relevant details about each and every item: model, serial number (or service tag for Dell stuff), locations, and so forth.
-
-The system depends on a MySQL backend containing three databases, one for computer-related information, one for projectors and smart boards, and one for printers. The queries to these databases therefore only will work if their structure replicates the original design, so I am including their table structures which can be populated with values relevant to any similar environment.
-
-Those directions are in "Database Setup".
-
-Please keep in mind that this project was undertaken as a learning exercise, so while it works and has proven quite helpful, it contains all the hallmarks of this evolution. For example, it started out aiming to manage one type of item (computers) in one building. Later this expanded to include another type of item (printers), and even later to include projectors and smart boards. Plus more buildings were added, each with many different rooms and different room-naming conventions. So the design of the computers pages are completely different from the projectors and printers pages. This is also reflected in the design of the related databases. In fact, it became clear a little too late that instead of three databases, there should only have been one, with one table for room names, one for school names, and so forth. That way room identifiers could have been created by combining the ID for a room name with the ID for a school building, eliminating the need to define the same location information in three different databases. This solution was devised for the printers database, but the other two databases continued to use a mix of room names and building identifiers. 
-
-Anyway, if you can live with that, the tables can be populated and the system used as follows;
-
-Create three databases in MySQL.
-
-1. COMPUTERS (if you don't like all caps and use "computers"
-make sure to change the same database name in mysql_connect_computers.php,
-as explained below)
-2. projectors
-3. district_printers
-
-The tables for each database are described in the accompanying "Database Setup." The directions for populating the tables with your own unique information are in "Populating Data."
-
-SETUP CONNECTION SCRIPTS
+The system depends on a MySQL backend containing 21 tables described in the following pages. I hope to add a Perl script that will automatically generate the tables, but haven't done so yet. Once the tables are created, they need to be populated with data. I will be describing how to do that in a later document, but it should be possible to make use of whatever stored information already exists. Once populated, everything becomes a lot easier. As a school-district IT support person, I have used this resource for years and found it makes the difficult, thankless (until the boss needs EVERYTHING right now!) task of inventory management much easier.
 
 The Web site needs to communicate with the databases you have set up in MySQL.
 To do that, it references three login scripts:
 
-mysql_connect_computers.php
-mysql_connect_district_printers.php
-mysql_connect_projectors.php
+mysql_connect_inventory.php
 
 These little scripts should be copied into the directory /var
 This directory contains the /www directory which, in turn, contains all the Web pages. These pages expect to find these scripts in this location, immediately above them in the directory structure.
 
 The login account used in these scripts is user name = root and password = admin
-These values need to be changed to whatever credentials you are using to create and manage the three databases.
+These values need to be changed to whatever credentials you are using to create and manage the database.
 
 SETUP WEB PAGES
 
@@ -63,6 +39,7 @@ NOTES
 The Web site is meant to facilitate updates and changes. To monitor these actions, every change submitted will trigger an email to a mailbox on the localhost. You will need to change this email address to your own user name. Your mailbox is in /var/spool/mail and it should have your user name on it.  Substitute this name for "mailbox" wherever "mailbox"
 appears in the edit files. These files include the following:
 
+(to come)
 
 You can set up a mail reader in Evolution easily enough, or any other mail reader. Just point it to your account @localhost.
 
