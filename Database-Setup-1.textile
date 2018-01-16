@@ -1,18 +1,19 @@
-Three different MySQL databases are used for this system: COMPUTERS, district_printers, projectors. Each one was developed at a different stage of my personal learning curve so while they do pretty much the same things for different types of inventory items, they are designed differently. 
+The Web pages work with a MySQL database named "inventory." These are the 16 tables that need to be created therein. Access to the database is provided by credentials stored in "mysql_connect_inventory.php", a file referenced each time database access is required (lots of times). That file will be stored in the /var directory. 
 
-COMPUTERS
-Six tables
+Directions for populating the tables from whatever system is currently being used--typically a bunch of spreadsheets--will be provided separately.
 
 1. computer_models
 Use: describes computer models as a combination of text (i.e. Optiplex 990) and computer type identifier which comes from the computer_types tables
 ```
-+----------+---------------------+------+-----+---------+----------------+
-| Field    | Type                | Null | Key | Default | Extra          |
-+----------+---------------------+------+-----+---------+----------------+
-| model_id | tinyint(3) unsigned | NO   | PRI | NULL    | auto_increment |
-| ct_id    | tinyint(3) unsigned | NO   |     | NULL    |                |
-| model    | varchar(20)         | NO   |     | NULL    |                |
-+----------+---------------------+------+-----+---------+----------------+
++----------+----------------------+------+-----+---------+----------------+
+| Field    | Type                 | Null | Key | Default | Extra          |
++----------+----------------------+------+-----+---------+----------------+
+| model_id | tinyint(3) unsigned  | NO   | PRI | NULL    | auto_increment |
+| ct_id    | tinyint(3) unsigned  | NO   |     | NULL    |                |
+| model    | varchar(20)          | NO   |     | NULL    |                |
+| mf_id    | smallint(4) unsigned | NO   |     | 9       |                |
++----------+----------------------+------+-----+---------+----------------+
+
 ```
 2. computer_types
 Use: contains computer types as text: Desktop, Laptop, Chromebook, etc.
@@ -42,7 +43,9 @@ It's clear that to populate this table from a CSV file will require extensive ed
 | notes         | varchar(50)          | YES  |     | NULL              |                             |
 | teacher_id    | smallint(4) unsigned | NO   |     | 143               |                             |
 | school_id     | smallint(4) unsigned | NO   |     | 23                |                             |
+| location_id   | smallint(4) unsigned | NO   |     | NULL              |                             |
 +---------------+----------------------+------+-----+-------------------+-----------------------------+
+
 ```
 4. rooms
 Use: room is a room number or text descriptor, for example Gym Office, 132, or Cafeteria. school_id is from the schools table. Combining room with school_id gives a unique identifier for each room, even if it has the same name as many other rooms in different buildings.
