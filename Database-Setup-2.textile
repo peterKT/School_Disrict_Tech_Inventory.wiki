@@ -1,7 +1,7 @@
 These tables are specifically for printer information.
 
 district_printers
-Ten tables
+Seven tables
 
 1. district_printer_models
 Use: combines pt_id from district_printer_types and a model descriptor in printer_no, often combining letters and numbers, to define a printer model. Thus pt_id 3 (HP Color LaserJet) combines with a printer_no value of CP3525 to create HP Color LaserJet CP3525, which can be referenced via its printer_model_id number.
@@ -35,7 +35,7 @@ Use: takes printer_model_id, defined in district_printer_models, along with a lo
 | location_id      | smallint(4) unsigned | NO   |     | NULL                |                             |
 | date_changed     | timestamp            | NO   |     | 0000-00-00 00:00:00 | on update CURRENT_TIMESTAMP |
 +------------------+----------------------+------+-----+---------------------+-----------------------------+
-
+```
 4. printer_toner_matrix
 Use: for managing printer cartridge information. printer_model_id defines a printer by brand, type, and model number. It is then associated with its toner cartridge(s) using toner_id from the toner table.
 ```
@@ -69,7 +69,7 @@ Use: tiny table to allow for five colors: black, cyan, magenta, yellow, and "mul
 | toner_color    | varchar(7)           | NO   |     | NULL    |                |
 +----------------+----------------------+------+-----+---------+----------------+
 ```
-17. toner_inventory
+7. toner_inventory
 Use: keeps track of where toner cartridges are stored.
 ```
 +--------------+----------------------+------+-----+---------------------+-----------------------------+
