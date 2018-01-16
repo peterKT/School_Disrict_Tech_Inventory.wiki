@@ -1,4 +1,4 @@
-The Web pages work with a MySQL database named __inventory__. These are the 16 tables that need to be created therein. Access to the database is provided by credentials stored in mysql_connect_inventory.php, a file referenced each time database access is required (lots of times). That file will be stored in the /var directory. 
+The Web pages work with a MySQL database named __inventory__. These are the 16 tables that need to be created therein. Database Setup 2 will describe tables used to store printer information. Those tables will be added to this database. Access to the database is provided by credentials stored in mysql_connect_inventory.php, a file referenced each time database access is required (lots of times). That file will be stored in the /var directory. 
 
 Directions for populating the tables from whatever system is currently being used--typically a bunch of spreadsheets--will be provided separately.
 
