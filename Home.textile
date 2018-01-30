@@ -56,7 +56,13 @@ district_edit_locations.php
 district_toner_correction.php
 district_update_inventory.php
 
-(more to come)
+Projectors
+add_projector.php
+add_screen.php
+delete_projector.php
+delete_screen.php
+edit_projectors.php
+edit_screens.php
 
 You can set up a mail reader in Evolution easily enough, or any other mail reader. Just point it to your account @localhost.
 
