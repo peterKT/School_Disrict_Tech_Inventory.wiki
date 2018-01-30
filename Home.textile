@@ -38,10 +38,17 @@ For example, as root, in /var/www, do this: chown -R www-data projectors
 That will change permissions on the folder and all its contents.
 
 NOTES
-The Web site is meant to facilitate updates and changes. To monitor these actions, every change submitted will trigger an email to a mailbox on the localhost. You will need to change this email address to your own user name. Your mailbox is in /var/spool/mail and it should have your user name on it.  Substitute this name for "mailbox" wherever "mailbox"
-appears in the edit files. These files include the following:
+The Web site is meant to facilitate updates and changes. To monitor these actions, every change submitted will trigger an email to a mailbox on the localhost. You will need to change this email address to your own user name. Your mailbox is in /var/spool/mail and it should have your user name on it.  Substitute this name for "user" wherever "user@localhost" appears in the files pertaining to content editing. These files include the following:
 
-(to come)
+Computers
+assign_netbooks.php
+district_add_computers.php
+district_delete_computers.php
+district_add_locations.php
+district_edit_computers2.php
+edit_netbooks.php
+
+(more to come)
 
 You can set up a mail reader in Evolution easily enough, or any other mail reader. Just point it to your account @localhost.
 
