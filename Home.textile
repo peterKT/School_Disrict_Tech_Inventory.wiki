@@ -48,6 +48,14 @@ district_add_locations.php
 district_edit_computers2.php
 edit_netbooks.php
 
+Printers
+district_add_ink.php
+district_add_new.php
+district_add_printer.php
+district_edit_locations.php
+district_toner_correction.php
+district_update_inventory.php
+
 (more to come)
 
 You can set up a mail reader in Evolution easily enough, or any other mail reader. Just point it to your account @localhost.
