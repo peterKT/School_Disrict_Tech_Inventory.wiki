@@ -2,6 +2,10 @@ The Web pages work with a MySQL database named __inventory__. These are 14 table
 
 Directions for populating the tables from whatever system is currently being used--typically a bunch of spreadsheets--will be provided separately.
 
+As a MySQL user you will know how to get started: CREATE DATABASE inventory;
+
+Then CREATE the following tables or use the create_tables.pl Perl script provided to take care of it for you.
+
 1. computer_models
 Use: describes computer models as a combination of text (i.e. Optiplex 990) and computer type identifier which comes from the computer_types tables
 ```
