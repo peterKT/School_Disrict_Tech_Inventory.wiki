@@ -4,7 +4,7 @@ The pages included here were developed to help manage inventory in a school dist
 
 The system depends on a MySQL backend containing 21 tables described in the following pages. I hope to add a Perl script that will automatically generate the tables, but haven't done so yet. Once the tables are created, they need to be populated with data. I will be describing how to do that in a later document, but it should be possible to make use of whatever stored information already exists. Once populated, everything becomes a lot easier. As a school-district IT support person, I have used this resource for years and found it makes the difficult, thankless (until the boss needs EVERYTHING right now!) task of inventory management much easier.
 
-The Web site needs to communicate with the databases you have set up in MySQL.
+The Web site needs to communicate with the database you have set up in MySQL.
 To do that, it references this script:
 
 mysql_connect_inventory.php
