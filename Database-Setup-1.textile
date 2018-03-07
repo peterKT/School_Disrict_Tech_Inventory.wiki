@@ -4,7 +4,7 @@ Directions for populating the tables from whatever system is currently being use
 
 As a MySQL user you will know how to get started: CREATE DATABASE inventory;
 
-Then CREATE the following tables or use the create_tables.pl Perl script provided to take care of it for you.
+The create_tables.pl Perl script provided will set up the following tables in the inventory database. Additionally, it will enter some needed entries for values referenced in a few of the scripts, so please don't delete pre-loaded fields . There are only a few of them. Later you will want to populate these tables with your own data and in some case you might need to re-word the php code on the Web page that uses certain tables. For example if you create a new computer type 'Mobile Phone' you might want to add that computer type ID to the code in the Web page for assigning portable devices to people. I'll cover that later in advice about populating the tables with your data.
 
 1. computer_models
 Use: describes computer models as a combination of text (i.e. Optiplex 990) and computer type identifier which comes from the computer_types tables
