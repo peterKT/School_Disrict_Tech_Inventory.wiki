@@ -4,3 +4,7 @@ Because the site expects changes, this address appears in many different locatio
 2. The MySQL tables can be generated using a perl script. That way the user only needs to worry about populating the tables with data.
 
 3. Populating the tables with data may seem somewhat tricky, so I plan to devise a means to transform whatever accumulated records the user might have into CSV files ready to load into the tables using simple commands. The user should only be expected to present their current data in clearly specified formats. 
+
+4.The table definition are out of date.
+
+5.All references to ID numbers in the code need to be eliminated and replaced.
