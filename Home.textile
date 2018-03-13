@@ -37,7 +37,9 @@ For example, as root, in /var/www, do this: chown -R www-data projectors
 That will change permissions on the folder and all its contents.
 
 NOTES
-The Web site is meant to facilitate updates and changes. To monitor these actions, every change submitted will trigger an email to a mailbox on the localhost. You will need to change this email address to your own user name. Your mailbox is in /var/spool/mail and it should have your user name on it.  Substitute this name for "user" wherever "user@localhost" appears in the files pertaining to content editing. These files include the following:
+The Web site is meant to facilitate updates and changes. To monitor these actions, every change submitted using a Submit form on any of the pages will trigger an email to a mailbox on the localhost. You will need to change this email address to your own user name. Your mailbox is in /var/spool/mail and it should have your user name on it. 
+
+A handy utility "correct_email.pl" is provided to do this for you. It can be run after all the files have been copied into their correct locations. It will prompt you for a valid user name @localhost, which is normally your regular user name. The email messages are intended to provide a simple notification of changes to the database after it has been set up. For the record, the files where these messages are generated are:
 
 Computers
 assign_netbooks.php
@@ -63,7 +65,7 @@ delete_screen.php
 edit_projectors.php
 edit_screens.php
 
-You can set up a mail reader in Evolution easily enough, or any other mail reader. Just point it to your account @localhost.
+You can set up a mail reader in Evolution easily enough, or any other mail reader. Just point it to your account @localhost. Then you can monitor, if you choose, changes made as they occur. At least there will be a record.
 
 Also, PHP needs to have mysql integration. Take a look at your version to figure out how to do this. It's a setting in the PHP configuration file: extension=mysql.so
 
