@@ -9,7 +9,7 @@ The Web site needs to communicate with the database you have set up in MySQL. To
 mysql_connect_inventory.php
 
 This little file should be copied into the directory /var
-This directory contains the /www directory which, in turn, contains all the Web pages. These pages expect to find the connection script in this location, immediately above them in the directory structure.
+This directory (/var) contains the /www directory which, in turn, contains all the Web pages. These pages expect to find the connection script in this location, immediately above them in the directory structure.
 
 The login account used in this pre-made script is user name = root and password = admin
 These values need to be changed to whatever credentials you are using to create and manage the database.
@@ -21,11 +21,11 @@ Then copy the following folders with their contents into the same /www directory
 
 layout.css
 includes
-computers/district (contains another subfolder computers)
+computers/district
 district_printers
 projectors
 
-Note: Just to be clear, the computer-related pages go in a folder named computers which is located inside another folder named district, which is othewise empty. Sorry for the unnecessary nesting but that's the way things evolved. It needed to be kept separate from a now-deprecated set of pages, hence the subfolder.
+Note: Just to be clear, the computer-related pages go in a folder named district which is located inside another folder named computers, which is othewise empty. Sorry for the unnecessary nesting but that's the way things evolved. It needed to be kept separate from a now-deprecated set of pages, hence the subfolder.
 
 PERMISSIONS
 
