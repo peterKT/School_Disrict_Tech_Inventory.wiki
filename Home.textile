@@ -21,7 +21,7 @@ Then copy the following folders with their contents into the same /www directory
 
 layout.css
 includes
-district (contains subfolder computers)
+computers/district (contains another subfolder computers)
 district_printers
 projectors
 
