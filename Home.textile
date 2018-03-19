@@ -1,4 +1,4 @@
-Welcome to the inventory wiki! This system depends on the following technologies: Linux (any distribution should work), Apache Web server, MySQL, and PHP.
+Welcome to the inventory wiki! This system depends on the following technologies: Linux (any distribution should work), Apache Web server, MySQL, and PHP(with MySQL integration).
 
 The pages included here were developed to help manage inventory in a school district with many different types of devices in many different buildings (and rooms within those buildings). The idea is to keep track of what is where with relevant details about each and every item: model, serial number (or service tag for Dell stuff), locations, and so forth. As a school-district IT support person, I have used this resource for years and found it makes the difficult, thankless (until the boss needs EVERYTHING right now!) task of inventory management much easier.
 
@@ -67,12 +67,12 @@ edit_screens.php
 
 You can set up a mail reader in Evolution easily enough, or any other mail reader. Just point it to your account @localhost. Then you can monitor, if you choose, changes made as they occur. At least there will be a record.
 
-Also, PHP needs to have mysql integration. Take a look at your version to figure out how to do this. It's a setting in the PHP configuration file: extension=mysql.so
+Also, PHP needs to have mysql integration. Make sure you install php5-mysql, for example, not php5. You might need to review settings in php.ini as well.
 
-The configuration file is accessed via a link in /etc/php5/apache2/conf.d (at least for php5, not sure about other versions).
+The configuration file is in /etc/php5/apache2 (at least for php5, not sure about other versions).
 
-Then apache Web server needs a tweak or two. The /etc/apache2/sites-enabled  directory contains a default configuration file. You may need to take a quick look at it. Make sure the document root is the default value:
-/var/www
+Then apache Web server needs a tweak or two. The /etc/apache2/sites-enabled  directory contains a configuration file. You may need to take a quick look at it. Make sure the document root is the default value:
+/var/www. Also, mods-enabled should have link activating php.
 
 TESTING
 When everything is setup, you should be able to test all parts of the Web site simply by pointing your browser at "localhost". Try editing, adding and deleting as well as displaying. 
