@@ -29,8 +29,7 @@ Note: Just to be clear, the computer-related pages go in a folder named district
 
 PERMISSIONS
 
-For everything to work, the files in /var/www need to have the correct permissions. Make the folders containing Web content owned by www-data, recursively, i.e. so all the subfolders and files have this ownership. Don't forget
-the includes folder, otherwise the headers won't show up. Also, the layout.css folder.
+For everything to work, the files in /var/www need to have the correct permissions. Make the folders containing Web content owned by www-data, recursively, i.e. so all the subfolders and files have this ownership. Don't forget the includes folder, otherwise the headers won't show up. Also, the layout.css folder.
 
 For example, as root, in /var/www, do this: chown -R www-data projectors
 
