@@ -1,30 +1,28 @@
-Table: manufacturers
-Data Entry Fields: mf (12 characters max.)
+Table: manufacturers  
+Data Entry Fields: mf (12 characters max.)  
 Here you enter top manufacturers like Dell, HP, NEC and so forth. Include all the makers of your computers and projectors. Printer brand names are handled differently so ignore them for now. Note, some classroom displays come like the Smart UF70 come with integrated projectors. So include those manufacturer names here as well. A number of popular brands are pre-loaded.
 
-Table: computer_types
-Data Entry Fields: computer_type (18 characters max.)
-
+Table: computer_types  
+Data Entry Fields: computer_type (18 characters max.)  
 Another text string. A number of common types like Desktop and Laptop are pre-loaded.
 
-Table: computer_models
-Data Entry Fields: ct_id, model (up to 20 characters), mf_id
+Table: computer_models  
+Data Entry Fields: ct_id, model (up to 20 characters), mf_id  
 Here you use the model field exclusively for model information, not brand-name or manufacturer. The mf_id (manufacturer ID) and ct_id (computer type ID) will take care of completing this table. The model field is for things like: Latitude E5470, Optiplex 990, MacBook Pro, and so forth. When combined, these three values will create descriptors like 'Dell Latitude E5470 Laptop' and 'Dell Optiplex 990 Desktop'. All three components will be bundled together with a unique computer_model ID.
 
 The easiest way to populate this table I think is to first manually enter the manufacturer names in the manufacturers table then enter the computer types in that table. Display the results to get the corresponding ct_id (computer type ID) and mf_id (manufacturer ID). With these numbers, you can pretty easily fill out a spreadsheet with all your computer model descriptors in one column as text entries, then one column for computer type ID numbers and a third column for manufacturer ID numbers. Thus for the above example, your line entry would look like this:
 
-3	Optiplex 990	2
+    3	    Optiplex     990	    2
 
 where 3 equals the manufacturer ID for Dell and 2 equals the computer type ID for desktop. Then you need to save as a CSV file again and upload using LOAD DATA INFILE. Don't forget to specify the order of the columns in this command. In this example it would be like this (mf_id,model,ct_id). That way the table can figure out which field to put your data in.
 
-Table: teachers
-Data Entry Fields: last_name, first_name (both up to 20 characters), school_id
-
+Table: teachers  
+Data Entry Fields: last_name, first_name (both up to 20 characters), school_id  
 In the event you want to loan mobile devices to people, you will need this table to  keep track. There is a field to identify the building where that person can be found so you need to include that ID number too. It is taken from your schools table. A default school_id of 24 is entered (needed by some of the scripts) so your entries will be assigned ID numbers starting from 25.Also, ID number one is pre-populated with text for use in some of the scripts so your teacher ID numbers will start with two, not one.
 
 Now on to the biggest table of all, computers.
 
-ata Entry Fields: model_id, computer_name (up to 24 characters), asset_tag (up to 24 characters), service_tag (up to 16 characters), teacher_id, location_id.
+Data Entry Fields: model_id, computer_name (up to 24 characters), asset_tag (up to 24 characters), service_tag (up to 16 characters), teacher_id, location_id.  
 
 The asset_tag field is optional, so if you don't use asset tags or something similar, just ignore. model_id comes from the computer_models table and is used to define exactly what you are talking about here. The teacher_id is only used if the device is something that is loaned to a person and best described as assigned to them, not to a physical location. You can ignore this field until you get around to assigning devices. The location_id field is taken from the locations table and uniquely describes a specific place where the device should be. The service_tag is a service_tag or serial number for the device.
 
@@ -38,33 +36,33 @@ That guarantees the device will be registered and available for assignment in an
   
 Put everything together in one big spreadsheet that contains the following columns:
 
-Model
-Device Name ('None' if device is not named)
-Asset Number ('None' if not used)
-Serial Number ('Unknown' if not known, but make note to find it)
-Building Name
-Room Name
+    Model
+    Device Name ('None' if device is not named)
+    Asset Number ('None' if not used)
+    Serial Number ('Unknown' if not known, but make note to find it)
+    Building Name
+    Room Name
 
 You likely already have all this data but it's not in the right format for our purposes. So what we need to do is re-format it as described below. This is a one-time task. Once the data is inside the database, everything is much easier.
 
 So now you have a (possibly massive) spreadsheet that contains the following information, all in nice, neat columns unlike here.
 
-Model	  				Name		Asset  Serial    Building	Room
+    Model	  		    Name            Asset          Serial        Building	    Room
 
-Dell 11 Chromebook   		None   	None   233J2D2   Laurel High  Mobile Cart D2
-Dell 11 Chromebook   		None   	None   DZ1J2D2   Laurel High  Mobile Cart D3
-Dell Optiplex 790 Tower   	LHSEC-01   	None   7VB8ZQ1   Laurel High  Main Office
-Dell Optiplex 390 Tower   	LH-OCTHER   None   FFFJTV1   Laurel High  Counselor
-Dell Optiplex 3020 Tower   	STRM102-03  None   J99SY12   Haytown   	 102
-Dell Latitude D610 Laptop   	LP-D610-01  None   1PGT7B1   West Grove   Main Store 
-Dell Latitude D610 Laptop   	WG-LAP02    None   9YGT7B1   West Grove   Main Store
-Dell Optiplex 390 Tower   	WGRM13-02   None   FF1JTV1   West Grove   13
-Dell Optiplex 3020 Tower   	WGRM18-01   None   F3CCT52   West Grove   18
-Dell 11 Chromebook   		None   	None   37CD952   Oak Lane Middle  Mobile Cart A
-Dell Optiplex 3010 Tower   	OLSEC-02    10966  DYJPBZ1  Oak Lane Middle  Office
-Dell Optiplex 980 Tower   	OL-PSYCH    451-0/11   J0HXDQ1   Oak Lane Middle 5  
-Dell Optiplex 745 Tower   	OL-208      451-0/12   32ZVCD1   Oak Lane Middle   208
-Dell Optiplex 390 Tower   	OL-26   	451-0/13   FFJGTV1   Oak Lane Middle   26
+    Dell 11 Chromebook   	    None   	    None           233J2D2       Laurel High      Mobile Cart D2
+    Dell 11 Chromebook   	    None   	    None           DZ1J2D2       Laurel High      Mobile Cart D3
+    Dell Optiplex 790 Tower   	    LHSEC-01   	    None           7VB8ZQ1       Laurel High      Main Office
+    Dell Optiplex 390 Tower   	    LH-OCTHER       None           FFFJTV1       Laurel High      Counselor
+    Dell Optiplex 3020 Tower   	    STRM102-03      None           J99SY12       Haytown   	  102
+    Dell Latitude D610 Laptop       LP-D610-01      None           1PGT7B1       West Grove       Main Store 
+    Dell Latitude D610 Laptop       WG-LAP02        None           9YGT7B1       West Grove       Main Store
+    Dell Optiplex 390 Tower   	    WGRM13-02       None           FF1JTV1       West Grove       13
+    Dell Optiplex 3020 Tower   	    WGRM18-01       None           F3CCT52       West Grove       18
+    Dell 11 Chromebook   	    None   	    None           37CD952       Oak Lane Middle  Mobile Cart A
+    Dell Optiplex 3010 Tower   	    OLSEC-02        10966          DYJPBZ1       Oak Lane Middle  Office
+    Dell Optiplex 980 Tower   	    OL-PSYCH        451-0/11       J0HXDQ1       Oak Lane Middle     5  
+    Dell Optiplex 745 Tower   	    OL-208          451-0/12       32ZVCD1       Oak Lane Middle     208
+    Dell Optiplex 390 Tower   	    OL-26   	    451-0/13       FFJGTV1       Oak Lane Middle     26
 
 You have a model descriptor in the first column, a device name if available (or use None), asset number (if used, otherwise None), serial number or service tag, building name, room name.
 
