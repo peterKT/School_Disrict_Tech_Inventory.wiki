@@ -5,5 +5,3 @@ Then simply run create_tables.pl
 You will need to make the script executable (chmod 744 create_tables.pl) first, then type ./create_tables.pl in a terminal window once you have navigated to the directory where you downloaded the file. You will be prompted for the username and password of a MySQL account that has permissions to use the inventory database.
 
 The tables then be created and a few default values will be inserted. These values are referenced by a few of the Web pages which expect to find these values pre-loaded. Otherwise, the empty tables can be populated with data specific to your environment. In some case you might need to re-word the php code on Web page that use certain tables. For example if you create a new computer type 'Mobile Phone' you might want to add that computer type ID to the code in the Web page for assigning portable devices to people. 
-
-I plan to add more advice about populating the tables with your data, but it's really pretty straightforward, once the table structures are understood.
