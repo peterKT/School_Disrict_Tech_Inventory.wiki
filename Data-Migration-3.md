@@ -24,7 +24,7 @@ Now on to the biggest table of all, computers.
 
 Data Entry Fields: model_id, computer_name (up to 24 characters), asset_tag (up to 24 characters), service_tag (up to 16 characters), teacher_id, location_id.  
 
-The asset_tag field is optional, so if you don't use asset tags or something similar, just ignore. model_id comes from the computer_models table and is used to define exactly what you are talking about here. The teacher_id is only used if the device is something that is loaned to a person and best described as assigned to them, not to a physical location. You can ignore this field until you get around to assigning devices. The location_id field is taken from the locations table and uniquely describes a specific place where the device should be. The service_tag is a service_tag or serial number for the device.
+The asset_tag field is optional, so if you don't use asset tags or something similar you can simply insert the default value: None. model_id comes from the computer_models table and is used to define exactly what you are talking about here. The teacher_id is only used if the device is something that is loaned to a person and best described as assigned to them, not to a physical location. You can ignore this field until you get around to assigning devices. The location_id field is taken from the locations table and uniquely describes a specific place where the device should be. The service_tag is a service_tag or serial number for the device.
 
 Don't panic! If you have a bunch of spreadsheets with computer-like devices accounted for in different ways you are probably thinking you need to enter location IDs and model IDs as numerical values where you previously simply wrote out 'Building A' and 'Optiplex 990'. Not to worry. We are going to hack into those files and transform them into something that can be uploaded to the computers table. What you need to do is organize them into a standard format first.
 
@@ -98,15 +98,16 @@ It should look like this, where ID numbers have replaced model descriptors and b
     5	    OLSEC-02	    10966	    DYJPBZ1	    28	    Office
     6	    OL-PSYCH	    451-0/11	    J0HXDQ1	    28	    5
     8	    OL-208	    451-0/12	    32ZVCD1	    28	    208
-3	OL-26		451-0/13	FFJGTV1	28	26
+    3	    OL-26	    451-0/13	    FFJGTV1	    28	    26
 
 Again, there are six columns:
-1. 1. Model ID Number
-1. 2. Computer Name (or None)
-1. 3. Asset Tag (or None)
-1. 4. Serial Number
-1. 5. Building ID Number
-1. 6. Room Name (which can be a number)
+
+    Model ID Number
+    Computer Name (or None)
+    Asset Tag (or None)
+    Serial Number
+    Building ID Number
+    Room Name (which can be a number)
 
 The only problem is the room name. You look down the list and if you have a lot of different rooms in several different buildings, you can't imagine repeating what we did for models and building names: picking through them all and substituting an ID number for it. Not to worry. Although a room name ID is available (from the room_names table), what we really want is a location ID, which is a number that identifies both the building and the name of the room, and we have a handy utility to help with that. So all you need to do is make sure the name of the room on each row matches a name available in the room_names table. 
 
