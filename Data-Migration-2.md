@@ -42,3 +42,43 @@ First, combine all your spreadsheets together to create one big list with the fi
 
 It will likely be very long, possibly hundreds of lines.
 
+Note, there should be two columns only. Room names can have spaces but not tabs.
+
+Now sort by column one so all the building names are together in blocks if not already so ordered. Then go to the schools table and SELECT * to get the school_id associated with each building name. Take this number and paste it into the sheet replacing all occurrences of the building names with their respective ID numbers. This can be done quickly by dragging the number down the column, replacing text strings with numerical values. Remove duplicates; no two lines the same.
+
+    1,4
+    2,4
+
+OK
+
+    1,4
+    1,4
+
+Not okay.
+
+Save the file in CSV format into your /tmp directory with the name master_file.csv
+
+Make sure to select commas as the field separator, not tabs or some other element.
+
+It should look something like this now when opened with a text editor:
+
+    1,103
+    1,104
+    1,105
+    1,Office
+    2,Study Room
+    3,103
+    3,Office
+    4,101
+    4,102
+
+Great, half done. Now the hard part. How to convert millions of room names to ID numbers? You could get the ID number the same way, by SELECT * on the room_name table. But unlike building names, there are hundreds of these things on your work sheet. Sure you can sort on them and do them two or three at a time, but it will take hours. So I devised a simple little helper program to handle this: create_locations_upload.pl  This utility needs to have access to your /tmp directory so make sure /tmp is readable/writable by MySQL. You can run create_locations_upload.pl by navigating to its download location in a terminal window. CHMOD it to make it executable. Then just type ./create_locations_upload.pl
+and hit the enter key. It expects the file master_list.csv located in your /tmp directory. If it runs into an error, like a room name not entered in the database, you will get an error and asked to start over.
+
+In that unlikely event, add the room name to your room_names table. Then delete the master_list.csv file in /temp and rename the auto-generated backup file master_list.csv.bak to master_list.csv. It will be a copy of your original file and just needs the name put back the way it was.
+
+Now you can run the utility again and hopefully not encounter any more errors.
+
+The utility will take your master_list file, convert all the text strings to ID numbers, then upload the data to the locations table. It will also prepare your capability to assign mobile devices to people by grabbing your school ID numbers and using them with the special room_name 'See Person' which is room_name ID 1 to create location IDs that will be used when you assign mobile devices to people.
+
+In the end, you will get a fully populated locations table full of room name ID numbers and school (building) ID numbers, along with their associated location ID numbers. We will use these later in a number of the other tables.
