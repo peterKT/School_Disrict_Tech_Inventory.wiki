@@ -16,6 +16,8 @@ These values need to be changed to whatever credentials you are using to create 
 
 SETUP WEB PAGES
 
+This is the easiest part. Everything else is described in the Wiki page for database setup.
+
 Open /var/www and copy the file index.html into /var/www
 Then copy the following folders with their contents into the same /www directory:
 
