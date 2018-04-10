@@ -12,7 +12,7 @@ Here you use the model field exclusively for model information, not brand-name o
 
 The easiest way to populate this table I think is to first manually enter the manufacturer names in the manufacturers table then enter the computer types in that table. Display the results to get the corresponding ct_id (computer type ID) and mf_id (manufacturer ID). With these numbers, you can pretty easily fill out a spreadsheet with all your computer model descriptors in one column as text entries, then one column for computer type ID numbers and a third column for manufacturer ID numbers. Thus for the above example, your line entry would look like this:
 
-    3	    Optiplex     990	    2
+    3    Optiplex 990	2
 
 where 3 equals the manufacturer ID for Dell and 2 equals the computer type ID for desktop. Then you need to save as a CSV file again and upload using LOAD DATA INFILE. Don't forget to specify the order of the columns in this command. In this example it would be like this (mf_id,model,ct_id). That way the table can figure out which field to put your data in.
 
@@ -47,22 +47,22 @@ You likely already have all this data but it's not in the right format for our p
 
 So now you have a (possibly massive) spreadsheet that contains the following information, all in nice, neat columns unlike here.
 
-    Model	  		    Name            Asset          Serial        Building	    Room
+    Model	  			    Name            Asset      Serial    Building	      Room
 
-    Dell 11 Chromebook   	    None   	    None           233J2D2       Laurel High      Mobile Cart D2
-    Dell 11 Chromebook   	    None   	    None           DZ1J2D2       Laurel High      Mobile Cart D3
-    Dell Optiplex 790 Tower   	    LHSEC-01   	    None           7VB8ZQ1       Laurel High      Main Office
-    Dell Optiplex 390 Tower   	    LH-OCTHER       None           FFFJTV1       Laurel High      Counselor
-    Dell Optiplex 3020 Tower   	    STRM102-03      None           J99SY12       Haytown   	  102
-    Dell Latitude D610 Laptop       LP-D610-01      None           1PGT7B1       West Grove       Main Store 
-    Dell Latitude D610 Laptop       WG-LAP02        None           9YGT7B1       West Grove       Main Store
-    Dell Optiplex 390 Tower   	    WGRM13-02       None           FF1JTV1       West Grove       13
-    Dell Optiplex 3020 Tower   	    WGRM18-01       None           F3CCT52       West Grove       18
-    Dell 11 Chromebook   	    None   	    None           37CD952       Oak Lane Middle  Mobile Cart A
-    Dell Optiplex 3010 Tower   	    OLSEC-02        10966          DYJPBZ1       Oak Lane Middle  Office
-    Dell Optiplex 980 Tower   	    OL-PSYCH        451-0/11       J0HXDQ1       Oak Lane Middle     5  
-    Dell Optiplex 745 Tower   	    OL-208          451-0/12       32ZVCD1       Oak Lane Middle     208
-    Dell Optiplex 390 Tower   	    OL-26   	    451-0/13       FFJGTV1       Oak Lane Middle     26
+    Dell 11 Chromebook   		    None   	    None       233J2D2   Laurel High          Mobile Cart D2
+    Dell 11 Chromebook   		    None   	    None       DZ1J2D2   Laurel High          Mobile Cart D3
+    Dell Optiplex 790 Tower   	    LHSEC-01   	    None       7VB8ZQ1   Laurel High          Main Office
+    Dell Optiplex 390 Tower   	    LH-OCTHER       None       FFFJTV1   Laurel High          Counselor
+    Dell Optiplex 3020 Tower   	    STRM102-03      None       J99SY12   Haytown   	      102
+    Dell Latitude D610 Laptop   	    LP-D610-01      None       1PGT7B1   West Grove           Main Store 
+    Dell Latitude D610 Laptop   	    WG-LAP02        None       9YGT7B1   West Grove           Main Store
+    Dell Optiplex 390 Tower   	    WGRM13-02       None       FF1JTV1   West Grove           13
+    Dell Optiplex 3020 Tower   	    WGRM18-01       None       F3CCT52   West Grove           18
+    Dell 11 Chromebook   		    None   	    None       37CD952   Oak Lane Middle      Mobile Cart A
+    Dell Optiplex 3010 Tower   	    OLSEC-02        10966      DYJPBZ1   Oak Lane Middle      Office
+    Dell Optiplex 980 Tower   	    OL-PSYCH        451-0/11   J0HXDQ1   Oak Lane Middle      5  
+    Dell Optiplex 745 Tower   	    OL-208          451-0/12   32ZVCD1   Oak Lane Middle      208
+    Dell Optiplex 390 Tower   	    OL-26   	    451-0/13   FFJGTV1   Oak Lane Middle      26
 
 You have a model descriptor in the first column, a device name if available (or use None), asset number (if used, otherwise None), serial number or service tag, building name, room name.
 
